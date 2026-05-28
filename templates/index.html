@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ResumeAI - Automated Resume Parser powered by AI. Upload, parse, and analyze resumes with intelligent skill extraction and candidate management.">
+    <meta name="keywords" content="resume parser, AI, candidate management, skill extraction, HR tools">
+    <title>ResumeAI — Automated Resume Parser</title>
+
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js 4.x -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">Resume<span class="logo-highlight">AI</span></span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li data-view="dashboard" class="active">
+                    <i class="nav-icon">📊</i>
+                    <span class="nav-text">Dashboard</span>
+                </li>
+                <li data-view="upload">
+                    <i class="nav-icon">📤</i>
+                    <span class="nav-text">Upload</span>
+                </li>
+                <li data-view="candidates">
+                    <i class="nav-icon">👥</i>
+                    <span class="nav-text">Candidates</span>
+                </li>
+                <li data-view="analytics">
+                    <i class="nav-icon">📈</i>
+                    <span class="nav-text">Analytics</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="version-info">
+                    <span class="version-dot"></span>
+                    <span>ResumeAI v2.0</span>
+                </div>
+                <p class="version-sub">Powered by NLP Engine</p>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="global-search" placeholder="Search candidates..." autocomplete="off">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard View -->
+                <section id="dashboard-view" class="view active">
+                    <div class="stats-grid">
+                        <div class="stat-card" id="stat-total-candidates">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="0">0</span>
+                                <span class="stat-label">Total Candidates</span>
+                            </div>
+                        </div>
+                        <div class="stat-card" id="stat-total-skills">
+                            <div class="stat-icon">🛠️</div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="0">0</span>
+                                <span class="stat-label">Unique Skills</span>
+                            </div>
+                        </div>
+                        <div class="stat-card" id="stat-avg-skills">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="0">0</span>
+                                <span class="stat-label">Avg Skills/Resume</span>
+                            </div>
+                        </div>
+                        <div class="stat-card" id="stat-today">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="0">0</span>
+                                <span class="stat-label">Parsed Today</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card recent-uploads">
+                            <div class="card-header">
+                                <h3>📄 Recent Uploads</h3>
+                                <a href="#" class="view-all-link" data-view="candidates">View All →</a>
+                            </div>
+                            <div class="card-body">
+                                <ul class="uploads-list" id="recent-uploads-list">
+                                    <li class="empty-state">
+                                        <span class="empty-icon">📭</span>
+                                        <p>No resumes uploaded yet</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card top-skills-chart">
+                            <div class="card-header">
+                                <h3>🏆 Top Skills</h3>
+                            </div>
+                            <div class="card-body chart-container">
+                                <canvas id="dashboard-skills-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upload View -->
+                <section id="upload-view" class="view">
+                    <div class="upload-container">
+                        <div class="dropzone" id="dropzone">
+                            <div class="dropzone-content">
+                                <span class="dropzone-icon">☁️</span>
+                                <h3>Drag &amp; Drop Resumes Here</h3>
+                                <p>or click to browse your files</p>
+                                <div class="file-types">
+                                    <span class="badge badge-pdf">PDF</span>
+                                    <span class="badge badge-docx">DOCX</span>
+                                </div>
+                                <p class="dropzone-hint">Max file size: 10MB per file</p>
+                            </div>
+                            <input type="file" id="file-input" multiple accept=".pdf,.docx" hidden>
+                        </div>
+
+                        <div class="upload-progress" id="upload-progress" style="display: none;">
+                            <div class="progress-info">
+                                <span class="progress-filename" id="progress-filename">file.pdf</span>
+                                <span class="progress-percent" id="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <span class="progress-text" id="progress-text">Uploading &amp; Parsing...</span>
+                        </div>
+
+                        <div class="parsed-results" id="parsed-results" style="display: none;">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Candidates View -->
+                <section id="candidates-view" class="view">
+                    <div class="candidates-toolbar">
+                        <div class="toolbar-left">
+                            <div class="search-box toolbar-search">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" id="candidate-search" placeholder="Search by name or email...">
+                            </div>
+                            <select id="skill-filter" class="filter-select">
+                                <option value="">All Skills</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <button id="export-btn" class="btn btn-secondary">📥 Export CSV</button>
+                            <button id="refresh-btn" class="btn btn-ghost">🔄 Refresh</button>
+                        </div>
+                    </div>
+
+                    <div class="candidates-table-container">
+                        <table class="candidates-table" id="candidates-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Skills</th>
+                                    <th>Experience</th>
+                                    <th>Education</th>
+                                    <th>Parsed</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidates-tbody">
+                                <tr class="empty-row">
+                                    <td colspan="7">
+                                        <div class="empty-state">
+                                            <span class="empty-icon">👥</span>
+                                            <p>No candidates found. Upload some resumes to get started!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Analytics View -->
+                <section id="analytics-view" class="view">
+                    <div class="analytics-grid">
+                        <div class="card analytics-card">
+                            <div class="card-header">
+                                <h3>🎯 Skill Distribution</h3>
+                            </div>
+                            <div class="card-body chart-container">
+                                <canvas id="skill-distribution-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card analytics-card">
+                            <div class="card-header">
+                                <h3>🏆 Top 15 Skills</h3>
+                            </div>
+                            <div class="card-body chart-container">
+                                <canvas id="top-skills-analytics-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card analytics-card">
+                            <div class="card-header">
+                                <h3>🎓 Education Levels</h3>
+                            </div>
+                            <div class="card-body chart-container">
+                                <canvas id="education-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card analytics-card">
+                            <div class="card-header">
+                                <h3>🏢 Top Companies</h3>
+                            </div>
+                            <div class="card-body chart-container">
+                                <canvas id="companies-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Candidate Detail Modal -->
+    <div class="modal-overlay" id="candidate-modal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Candidate Details</h2>
+                <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Filled dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- App Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "technical": [
+    "Python", "Java", "JavaScript", "C++", "C#", "Ruby", "Go", "Rust",
+    "TypeScript", "PHP", "Swift", "Kotlin", "R", "Scala", "Perl", "MATLAB",
+    "SQL", "HTML", "CSS", "Bash", "Shell", "PowerShell", "Objective-C", "Dart",
+    "Lua", "Haskell", "Elixir", "Clojure", "F#", "Assembly", "COBOL", "Fortran",
+    "Julia", "Groovy", "VBA", "VHDL", "Verilog", "Solidity", "Prolog", "Erlang",
+    "OCaml", "Zig", "Nim", "Crystal", "CoffeeScript", "ActionScript"
+  ],
+  "frameworks": [
+    "React", "Angular", "Vue.js", "Django", "Flask", "FastAPI", "Spring Boot",
+    "Express.js", "Next.js", "Node.js", "TensorFlow", "PyTorch", "Keras",
+    "Scikit-learn", "Pandas", "NumPy", "SciPy", "Matplotlib", "Seaborn", "Plotly",
+    "Bootstrap", "Tailwind CSS", "jQuery", "Svelte", "Gatsby", "Nuxt.js",
+    "Ruby on Rails", "Laravel", "ASP.NET", "Hibernate", "Spring MVC", "Remix",
+    "Astro", "Solid.js", "Ember.js", "Backbone.js", "Struts", "Play Framework",
+    "Gin", "Echo", "Fiber", "Celery", "Dask", "Apache Spark", "Hadoop",
+    "OpenCV", "NLTK", "SpaCy", "Hugging Face", "LangChain", "Streamlit",
+    "Gradio", "Three.js", "D3.js", "Socket.IO", "GraphQL", "Apollo"
+  ],
+  "tools": [
+    "Git", "Docker", "Kubernetes", "Jenkins", "AWS", "Azure", "GCP", "Terraform",
+    "Ansible", "Linux", "Jira", "Figma", "Postman", "VS Code", "IntelliJ",
+    "Eclipse", "Vim", "Webpack", "Vite", "Babel", "npm", "Yarn", "pip", "Maven",
+    "Gradle", "CircleCI", "Travis CI", "GitHub Actions", "GitLab CI", "Prometheus",
+    "Grafana", "Datadog", "Splunk", "New Relic", "Nginx", "Apache", "Vagrant",
+    "Puppet", "Chef", "Consul", "Vault", "Packer", "Helm", "ArgoCD", "Confluence",
+    "Slack", "Trello", "Asana", "Notion", "Miro", "SonarQube", "Selenium",
+    "Cypress", "Playwright", "Jest", "Mocha", "PyTest", "JUnit", "TestNG",
+    "Swagger", "OpenAPI", "Insomnia", "Charles Proxy", "Wireshark", "Burp Suite",
+    "Nmap", "Metasploit", "Tableau", "Power BI", "Looker", "Airflow",
+    "dbt", "Prefect", "MLflow", "Kubeflow", "Ray", "Weights and Biases",
+    "Sentry", "PagerDuty", "OpsGenie", "Vercel", "Netlify", "Heroku",
+    "DigitalOcean", "Linode"
+  ],
+  "databases": [
+    "MySQL", "PostgreSQL", "MongoDB", "Redis", "SQLite", "Oracle", "Cassandra",
+    "DynamoDB", "Elasticsearch", "Neo4j", "CouchDB", "MariaDB", "InfluxDB",
+    "Firebase", "Supabase", "CockroachDB", "TimescaleDB", "Memcached", "RabbitMQ",
+    "Apache Kafka", "Amazon RDS", "Google BigQuery", "Snowflake", "Redshift",
+    "Azure SQL", "Amazon S3", "MinIO", "Ceph", "HBase", "Presto", "Trino",
+    "ClickHouse", "ScyllaDB", "ArangoDB", "FaunaDB", "PlanetScale", "Neon",
+    "Vitess", "TiDB"
+  ],
+  "soft_skills": [
+    "Leadership", "Communication", "Teamwork", "Problem Solving",
+    "Critical Thinking", "Project Management", "Agile", "Scrum", "Kanban",
+    "Time Management", "Mentoring", "Public Speaking", "Negotiation",
+    "Conflict Resolution", "Strategic Planning", "Decision Making", "Adaptability",
+    "Creativity", "Emotional Intelligence", "Stakeholder Management",
+    "Risk Management", "Budget Management", "Vendor Management",
+    "Change Management", "Cross-functional Collaboration", "Analytical Thinking",
+    "Interpersonal Skills", "Presentation Skills", "Technical Writing",
+    "Documentation", "Requirements Gathering", "Business Analysis",
+    "Customer Service", "Client Relations", "Team Building"
+  ],
+  "cloud_and_devops": [
+    "AWS Lambda", "EC2", "S3", "CloudFormation", "ECS", "EKS", "Fargate",
+    "API Gateway", "Route 53", "CloudFront", "IAM", "VPC", "Azure DevOps",
+    "Azure Functions", "Google Cloud Functions", "Cloud Run", "App Engine",
+    "CI/CD", "Infrastructure as Code", "Microservices", "Serverless",
+    "Container Orchestration", "Service Mesh", "Istio", "Linkerd",
+    "Site Reliability Engineering", "DevSecOps", "GitOps", "Blue-Green Deployment",
+    "Canary Deployment", "Feature Flags", "Load Balancing", "Auto Scaling",
+    "Disaster Recovery", "High Availability"
+  ],
+  "data_science_and_ai": [
+    "Machine Learning", "Deep Learning", "Natural Language Processing",
+    "Computer Vision", "Reinforcement Learning", "Neural Networks",
+    "Convolutional Neural Networks", "Recurrent Neural Networks", "Transformers",
+    "BERT", "GPT", "Large Language Models", "Data Mining", "Data Visualization",
+    "Statistical Analysis", "A/B Testing", "Hypothesis Testing",
+    "Feature Engineering", "Model Deployment", "MLOps", "Data Pipelines",
+    "ETL", "Data Warehousing", "Data Modeling", "Predictive Analytics",
+    "Recommendation Systems", "Time Series Analysis", "Anomaly Detection",
+    "Clustering", "Classification", "Regression", "Ensemble Methods",
+    "Transfer Learning", "Generative AI", "Prompt Engineering", "RAG",
+    "Fine-Tuning", "ONNX", "TensorRT"
+  ],
+  "security": [
+    "Cybersecurity", "Penetration Testing", "Vulnerability Assessment",
+    "OWASP", "Encryption", "SSL/TLS", "OAuth", "JWT", "SAML", "SSO",
+    "LDAP", "Active Directory", "Firewall Management", "Intrusion Detection",
+    "SIEM", "SOC", "Incident Response", "Threat Modeling", "Zero Trust",
+    "PKI", "Code Signing", "Secrets Management"
+  ],
+  "mobile": [
+    "iOS Development", "Android Development", "React Native", "Flutter",
+    "Xamarin", "Ionic", "Cordova", "SwiftUI", "Jetpack Compose",
+    "Mobile UI/UX", "App Store Optimization", "Push Notifications",
+    "Mobile Testing", "Responsive Design"
+  ]
+}
